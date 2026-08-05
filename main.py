@@ -1,3 +1,4 @@
+#Funcion para pedir texto con validacion para que no este vacio
 def pedir_texto(mensaje):
     while True:
         texto = input(mensaje).strip()
@@ -7,39 +8,43 @@ def pedir_texto(mensaje):
         else:
             return texto
 
-
+#Funcion para pedir un numero decimal con validacion para que sea mayor a 0
 def pedir_decimal(mensaje):
     while True:
         try:
             numero = float(input(mensaje))
 
-            if numero > 0:
-                return numero
+            if numero < 0:
+                print("El número no puede ser negativo.")
+            elif numero == 0:
+                print("El número debe ser mayor que 0.")
             else:
-                print("El número debe ser mayor que 0. Intenta de nuevo.")
+                return numero
 
         except ValueError:
             print("Entrada no válida. Debes ingresar un número decimal.")
 
-
+#Funcion para pedir un numero entero con validacion para que sea mayor a 0
 def pedir_entero(mensaje):
     while True:
         try:
             numero = int(input(mensaje))
 
-            if numero > 0:
-                return numero
+            if numero < 0:
+                print("El número no puede ser negativo.")
+            elif numero == 0:
+                print("El número debe ser mayor que 0.")
             else:
-                print("El número debe ser mayor que 0. Intenta de nuevo.")
+                return numero
 
         except ValueError:
             print("Entrada no válida. Debes ingresar un número entero.")
 
-
+#Funcion para calcular el IMC
 def calcular_imc(peso, estatura):
     return round(peso / (estatura ** 2), 2)
 
-
+#Funcion para clasificar el IMC
 def clasificar_imc(imc):
     if imc < 18.5:
         return "Bajo peso"
@@ -52,7 +57,7 @@ def clasificar_imc(imc):
     else:
         return "Obesidad elevada"
 
-
+#Funcion para mostrar los resultados
 def mostrar_resultados(
     nombre,
     apellido_paterno,
@@ -72,7 +77,7 @@ def mostrar_resultados(
     print("Clasificación del IMC:", clasificacion)
     print("\n¡Gracias por utilizar la calculadora de IMC!")
 
-
+# Función principal
 def main():
     print("====================================")
     print("     CALCULADORA DE IMC")
