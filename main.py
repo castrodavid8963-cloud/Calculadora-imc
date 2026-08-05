@@ -44,18 +44,20 @@ def pedir_entero(mensaje):
 def calcular_imc(peso, estatura):
     return round(peso / (estatura ** 2), 2)
 
-#Funcion para clasificar el IMC
+#Funcion para clasificar el IMC con resultados descriptivos
 def clasificar_imc(imc):
     if imc < 18.5:
-        return "Bajo peso"
+        return "Bajo peso: tu IMC indica que estás por debajo del rango considerado saludable."
     elif imc < 25:
-        return "Normal"
+        return "Peso normal: tu IMC se encuentra dentro del rango considerado saludable."
     elif imc < 30:
-        return "Sobrepeso"
+        return "Sobrepeso: tu IMC está por encima del rango saludable recomendado."
     elif imc < 35:
-        return "Obesidad leve"
+        return "Obesidad grado I: tu IMC indica obesidad leve."
+    elif imc < 40:
+        return "Obesidad grado II: tu IMC indica obesidad moderada."
     else:
-        return "Obesidad elevada"
+        return "Obesidad grado III: tu IMC indica obesidad severa."
 
 #Funcion para mostrar los resultados
 def mostrar_resultados(
