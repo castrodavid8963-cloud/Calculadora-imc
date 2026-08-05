@@ -1,0 +1,107 @@
+def pedir_texto(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+
+        if texto == "":
+            print("El campo no puede estar vacío.")
+        else:
+            return texto
+
+
+def pedir_decimal(mensaje):
+    while True:
+        try:
+            numero = float(input(mensaje))
+
+            if numero > 0:
+                return numero
+            else:
+                print("El número debe ser mayor que 0. Intenta de nuevo.")
+
+        except ValueError:
+            print("Entrada no válida. Debes ingresar un número decimal.")
+
+
+def pedir_entero(mensaje):
+    while True:
+        try:
+            numero = int(input(mensaje))
+
+            if numero > 0:
+                return numero
+            else:
+                print("El número debe ser mayor que 0. Intenta de nuevo.")
+
+        except ValueError:
+            print("Entrada no válida. Debes ingresar un número entero.")
+
+
+def calcular_imc(peso, estatura):
+    return round(peso / (estatura ** 2), 2)
+
+
+def clasificar_imc(imc):
+    if imc < 18.5:
+        return "Bajo peso"
+    elif imc < 25:
+        return "Normal"
+    elif imc < 30:
+        return "Sobrepeso"
+    elif imc < 35:
+        return "Obesidad leve"
+    else:
+        return "Obesidad elevada"
+
+
+def mostrar_resultados(
+    nombre,
+    apellido_paterno,
+    apellido_materno,
+    edad,
+    peso,
+    estatura,
+    imc,
+    clasificacion
+):
+    print("\n========== RESULTADOS ==========")
+    print("Nombre:", nombre, apellido_paterno, apellido_materno)
+    print("Edad:", edad, "años")
+    print("Peso:", peso, "kg")
+    print("Estatura:", estatura, "m")
+    print("IMC:", imc)
+    print("Clasificación del IMC:", clasificacion)
+    print("\n¡Gracias por utilizar la calculadora de IMC!")
+
+
+def main():
+    print("====================================")
+    print("     CALCULADORA DE IMC")
+    print("====================================")
+    print("Ingrese la siguiente información.\n")
+
+    nombre = pedir_texto("Ingrese su nombre: ")
+    apellido_paterno = pedir_texto("Ingrese su apellido paterno: ")
+    apellido_materno = pedir_texto("Ingrese su apellido materno: ")
+
+    edad = pedir_entero("Ingrese su edad: ")
+
+    peso = pedir_decimal("Ingrese su peso (kg): ")
+    estatura = pedir_decimal("Ingrese su estatura (m): ")
+
+    imc = calcular_imc(peso, estatura)
+    clasificacion = clasificar_imc(imc)
+
+    mostrar_resultados(
+        nombre,
+        apellido_paterno,
+        apellido_materno,
+        edad,
+        peso,
+        estatura,
+        imc,
+        clasificacion
+    )
+
+
+if __name__ == "__main__":
+    main()
